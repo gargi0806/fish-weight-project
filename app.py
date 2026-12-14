@@ -64,7 +64,7 @@ try:
 
     if st.button("Predict fish weight", type="primary", use_container_width=True):
         issues = validate_measurements(values, ranges)
-        hard_errors = [issue for issue in issues if "must be greater" in issue or "Length1" in issue]
+        hard_errors = [issue for issue in issues if "must be greater" in issue or issue.startswith("Check the length inputs")]
         for issue in issues:
             if issue in hard_errors:
                 st.error(issue)
