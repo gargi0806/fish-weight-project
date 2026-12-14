@@ -2,6 +2,19 @@
 
 A refreshed machine-learning project for estimating fish weight from species and body measurements. It includes a Jupyter notebook for the full analysis, a model-comparison script, and an interactive Streamlit application.
 
+## 🚀 Deploy the app online
+
+**No local setup is required to use the hosted app.** Deploy this repository to Streamlit Community Cloud:
+
+[![Deploy to Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=gargi0806/fish-weight-project&branch=main&mainModule=app.py)
+
+1. Open the deployment link above and sign in to Streamlit Community Cloud with GitHub.
+2. Select repository `gargi0806/fish-weight-project`, branch `main`, and main file path `app.py`.
+3. Select **Deploy**. Streamlit will install `requirements.txt` and publish the app.
+4. Once deployment finishes, copy the public app URL and add it to your portfolio.
+
+The first deployment requires you to authorize Streamlit Community Cloud to access the GitHub repository. I cannot complete that third-party sign-in or accept permissions on your behalf.
+
 ## Dataset
 - Source: [YBI Foundation Fish Market dataset](https://raw.githubusercontent.com/YBIFoundation/Dataset/main/Fish.csv)
 - Target: `Weight` (grams)
@@ -15,25 +28,12 @@ A refreshed machine-learning project for estimating fish weight from species and
 - `app.py` — interactive Streamlit prediction interface.
 - `requirements.txt` — Python dependencies.
 
-## Run locally
+## Run locally (optional)
+Local execution is not needed for the hosted application. For development only:
 ```bash
-python -m venv .venv
-# Windows PowerShell:
-.venv\Scripts\Activate.ps1
-# macOS/Linux:
-source .venv/bin/activate
-
 pip install -r requirements.txt
-python train_model.py
 streamlit run app.py
 ```
-
-Open the notebook with:
-```bash
-jupyter notebook
-```
-
-The scripts download the CSV from the public dataset URL at runtime, so an internet connection is required.
 
 ## Evaluation
 The notebook and training script calculate MAE, RMSE, and R² on a held-out test split. Run the code to obtain the current metrics; this README intentionally does not claim a precomputed score.
